@@ -1,0 +1,815 @@
+% Compile twice with pdfLaTeX. The bibliography is included below.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.25in,textheight=8.85in,centering,headsep=16pt]{geometry}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen,bookmarksopenlevel=0,
+  pdfdisplaydoctitle,pdfencoding=auto]{hyperref}
+\hypersetup{pdftitle={An elementary derivation of Ramanujan's 1103 series for 1/pi}}
+\numberwithin{equation}{section}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\der}{\frac{\dd}{\dd h}}
+\newcommand{\kk}{k_{58}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\Cmap}{\mathcal C}
+\newcommand{\Smap}{\mathcal S}
+\newcommand{\Dmap}{\mathcal D}
+\setlength{\emergencystretch}{2.3em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\widowpenalty=5000
+\clubpenalty=5000
+\title[Ramanujan's $1103$ series for $1/\pi$]{\large An elementary derivation of Ramanujan's $1103$ series for $1/\pi$}
+% Supply the author here when preparing a signed version.
+\author{Taylor Cat Alice}
+\date{}
+\makeatletter
+\let\originaltitle\@settitle
+\renewcommand{\@settitle}{\global\topskip18pt\relax\originaltitle}
+\g@addto@macro\@maketitle{\vskip-10pt}
+\makeatother
+
+\begin{document}
+{\footnotesize\fontencoding{OT1}\selectfont}
+\begin{abstract}
+We give a self-contained elementary derivation of Ramanujan's $1103$
+series for $1/\pi$. The main step is a symmetric modular equation of
+degree $29$. We prove it by simultaneous Landen descent, using the
+logarithmic growth of a real elliptic integral to identify the degree.
+At the period ratio $\sqrt{58}$ the two variables of the equation
+coincide and equal $7$. Its value there gives the denominator $396^{4n}$,
+and its second-order variation gives the integer $1103$.
+\end{abstract}
+\makeatletter
+\begingroup
+\let\uppercasenonmath\@gobble
+\maketitle
+\markboth{\shorttitle}{\shorttitle}
+\endgroup
+\makeatother
+
+\section{Introduction}
+
+In the last series of \S14 of his 1914 paper, Ramanujan
+\cite[eq.~(44)]{R} wrote down the successive integers $1103$, $27493$,
+and $53883$ in an arithmetic progression of difference $26390$.
+In factorial notation his identity takes the following form.
+
+\begin{mainthm}[Ramanujan]\label{thm:A}
+We have
+\begin{equation}\label{eq:ram}
+ \frac1\pi=\frac{2\sqrt2}{9801}\sum_{n=0}^\infty
+ \frac{(4n)!}{(n!)^4}\,\frac{1103+26390n}{396^{4n}} .
+\end{equation}
+\end{mainthm}
+
+Chan, Chan, and Liu \cite[Theorem~2.1]{CCL} gave a general construction
+that includes Ramanujan's series for $1/\pi$. Zhao \cite[eq.~(1.2)]{Zhao}
+proved \eqref{eq:ram} using modular forms. Here we derive the series
+from a real elliptic integral and evaluate its coefficients by Landen
+descent.
+
+The two integers in the numerator pose different problems.
+Differentiating a power series supplies the factor $n$, and the
+argument and period ratio determine its coefficient. The constant
+term also requires the rate of change of an elliptic integral at the
+point of evaluation. We obtain both coefficients from a single
+algebraic equation.
+
+Write $k'=\sqrt{1-k^2}$ for $0<k<1$, and put
+\begin{equation}\label{eq:K}
+ K(k)=\int_0^{\pi/2}\frac{\dd\varphi}{\sqrt{1-k^2\sin^2\varphi}},
+ \qquad r(k)=\frac{K(k')}{K(k)},\qquad Tk=\frac{1-k}{1+k}.
+\end{equation}
+The connection of \eqref{eq:ram} with the singular value of index $58$
+is discussed by J.~M. Borwein and P.~B. Borwein \cite[p.~94]{BB}.
+The identity $r(Tk)=2/r(k)$ reduces the calculation at $r=\sqrt{58}$
+to a relation between two moduli $k$ and $\ell$ with $r(\ell)=29r(k)$.
+For a classical modular equation of degree $29$, see Berndt, Chan,
+and Zhang \cite[eq.~(6.54)]{BCZ}.
+
+We use a form in which the involution $(k,\ell)\mapsto(T\ell,Tk)$
+interchanges two positive real variables $x$ and $y$. In these
+variables the equation is
+\begin{equation}\label{eq:curve}
+ \frac1{x+1}+\frac1{y+1}=\frac{xy}{(x+y)^2}.
+\end{equation}
+On the diagonal it reduces to $2/(x+1)=1/4$. Thus $x=y=7$, and the
+factor $99$ in $396=4\cdot99$ is $1+2\cdot7^2$. The local calculation
+for $1103$ uses the quotient $(xy-49)/(x-y)^2$ on the same curve.
+
+Section~\ref{sec:series} derives a series for $1/\pi$ with a free
+parameter. In Section~\ref{sec:center} we express its constant
+coefficient as a limit involving two moduli. The two factors in this
+limit suggest the variables $x,y$ of Section~\ref{sec:variables}.
+We prove \eqref{eq:curve} in Section~\ref{sec:descent} and use it
+to evaluate the series in Section~\ref{sec:eval}.
+
+\section{The elliptic integral and its square}\label{sec:series}
+
+\subsection{Landen's transformation}
+Write $(a)_n=\prod_{j=0}^{n-1}(a+j)$, with $(a)_0=1$.
+Expanding the integrand in \eqref{eq:K} by the binomial theorem is
+legitimate since $0\le k^2\sin^2\varphi\le k^2<1$. Integration by
+parts gives $I_0=\pi/2$ and, for $n\ge1$,
+\[
+ I_n=\int_0^{\pi/2}\sin^{2n}\varphi\,\dd\varphi
+ =\frac{2n-1}{2n}I_{n-1}=\frac{\pi}{2}\frac{(1/2)_n}{n!}.
+\]
+Termwise integration therefore yields
+\[
+ \frac{2K(k)}{\pi}=\sum_{n\ge0}\frac{(1/2)_n^2}{(n!)^2}k^{2n}
+ =1+O(k^2)\qquad(k\to0^+).
+\]
+For the complementary integral the constant inside the logarithm
+will fix the scale in the descent.
+
+\begin{lemma}\label{lem:landen}
+For $0<k<1$,
+\begin{equation}\label{eq:landen}
+ K(k')=\frac{2}{1+k}K(Tk),\qquad
+ K\left(\frac{2\sqrt{k}}{1+k}\right)=(1+k)K(k).
+\end{equation}
+Consequently $r(Tk)=2/r(k)$, and
+\begin{equation}\label{eq:log}
+ r(k)=\frac2\pi\log\frac4k+o(1)\qquad(k\to0^+).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Substitute $u=\cot\varphi$ in $K(k')$. Then
+\[
+ K(k')=\int_0^\infty\frac{\dd u}{\sqrt{(u^2+1)(u^2+k^2)}},
+ \qquad
+ \frac{(u^2+1)(u^2+k^2)}{u^2}=(u-k/u)^2+(1+k)^2.
+\]
+The function $v=u-k/u$ increases from $-\infty$ to $\infty$, with
+$\dd v=\sqrt{v^2+4k}\,\dd u/u$. By evenness and the substitution
+$v=(1+k)w$,
+\begin{align*}
+ K(k')&=2\int_0^\infty
+ \frac{\dd v}{\sqrt{(v^2+4k)(v^2+(1+k)^2)}}\\
+ &=\frac{2}{1+k}\int_0^\infty
+ \frac{\dd w}{\sqrt{(1+w^2)(w^2+4k/(1+k)^2)}}.
+\end{align*}
+Since $1-(Tk)^2=4k/(1+k)^2$, this proves the first identity.
+Replacing $k$ by $Tk$ and using $T^2k=k$ gives the second.
+Division yields the asserted transformation of $r$.
+
+In the $u$-integral, the substitution $u\mapsto k/u$ interchanges
+the intervals on either side of $\sqrt{k}$ and preserves the integral
+element in absolute value. Hence
+\[
+ \frac{I(k)}{\sqrt{1+k}}\le K(k')\le I(k),\qquad
+ I(k)=2\int_0^{\sqrt k}\frac{\dd u}{\sqrt{u^2+k^2}}
+     =2\log\frac{1+\sqrt{1+k}}{\sqrt k}.
+\]
+Now $I(k)=\log(4/k)+O(k)$, and the bounds differ by
+$O(k\log(1/k))$. Dividing by the expansion of $K(k)$ above
+proves \eqref{eq:log}.
+\end{proof}
+
+\subsection{The hypergeometric parameter}
+By the second identity in \eqref{eq:landen} and $\theta=\pi-2\varphi$,
+\[
+ 2K(k)=\int_0^\pi\frac{\dd\theta}
+ {\sqrt{1+k^2-2k\cos\theta}}.
+\]
+Factor out $1+k^2$ under the radical. Since the odd powers of
+$\cos\theta$ integrate to zero, we take the square of its coefficient
+as our variable and write
+\[
+ t=\frac{4k^2}{(1+k^2)^2},\qquad
+ W(t)=\sqrt{1+k^2}\,\frac{2K(k)}{\pi}.
+\]
+Then
+\[
+ W(t)=\frac1\pi\int_0^\pi\frac{\dd\theta}
+ {\sqrt{1-\sqrt{t}\cos\theta}} .
+\]
+The binomial series converges uniformly in $\theta$ for fixed
+$0<t<1$. For the even moments
+the substitution $\varphi=\pi/2-\theta$ on the first half gives
+\[
+ M_n=\frac1\pi\int_0^\pi\cos^{2n}\theta\,\dd\theta
+ =\frac{2I_n}{\pi}=\frac{(2n)!}{4^n(n!)^2}.
+\]
+The coefficient of $t^n$ is $(1/2)_{2n}M_n/(2n)!$.
+Pairing consecutive factors gives
+$(1/2)_{2n}=4^n(1/4)_n(3/4)_n$, whence
+\begin{equation}\label{eq:W}
+ W(t)=\sum_{n\ge0}\frac{(1/2)_{2n}}{4^n(n!)^2}t^n
+     =\sum_{n\ge0}\frac{(1/4)_n(3/4)_n}{(n!)^2}t^n
+     ={}_2F_1\left(\tfrac14,\tfrac34;1;t\right).
+\end{equation}
+Since $2Tk/(1+(Tk)^2)=(1-k^2)/(1+k^2)$, the map $T$ sends
+$t$ to $1-t$. In particular, \eqref{eq:landen} yields
+\begin{equation}\label{eq:ref}
+ \frac{W(1-t)}{W(t)}
+ =\frac{\sqrt2}{1+k}\frac{K(Tk)}{K(k)}=\frac{r(k)}{\sqrt2}.
+\end{equation}
+
+\subsection{The period derivative and the square identity}
+To turn the reflection $t\mapsto1-t$ into a change of sign, put
+\begin{equation}\label{eq:coords}
+ h=\frac12\log\frac{1-t}{t}=\log\frac{k'^2}{2k},\qquad
+ z=4t(1-t)=\sech^2 h,\qquad Z=W(t)^2 .
+\end{equation}
+As $k$ increases from $0$ to $1$, $h$ decreases from $+\infty$ to
+$-\infty$, and $h(Tk)=-h(k)$. A dot denotes differentiation with
+respect to $h$.
+
+\begin{proposition}\label{prop:square}
+For all real $h$ we have
+\begin{equation}\label{eq:wr}
+ Z\dot r=\frac2\pi.
+\end{equation}
+For $h>0$ we also have
+\begin{equation}\label{eq:square}
+ Z=\sum_{n=0}^{\infty}\frac{(4n)!}{256^n(n!)^4}z^n .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The square identity \eqref{eq:square} is the hypergeometric
+expansion in \cite[eq.~(1.4)]{Zhao}. We derive it together with
+\eqref{eq:wr} from the differential equation for $W$.
+
+The coefficients $a_n$ of \eqref{eq:W} satisfy
+$n^2a_n=(n(n-1)+3/16)a_{n-1}$ for $n\ge1$.
+Multiplying by $t^{n-1}$ and summing, we obtain
+\[
+ \frac{\dd}{\dd t}\left(t(1-t)\frac{\dd W}{\dd t}\right)=\frac3{16}W.
+\]
+By \eqref{eq:coords}, $\der=-2t(1-t)\,\dd/\dd t$, so that
+\begin{equation}\label{eq:ode}
+ \ddot W=\frac3{16}zW.
+\end{equation}
+As $z$ is even in $h$, the reflected function $W(1-t)$ solves the
+same equation. By \eqref{eq:ref} this also holds for $rW$.
+Subtracting $r$ times \eqref{eq:ode} from the equation for $rW$
+gives $W\ddot r+2\dot W\dot r=0$. Thus $W^2\dot r$ is constant.
+As $h\to\infty$, we have $W\to1$, so $\dot r$ tends to that constant.
+Its value equals $\lim_{h\to\infty}r/h$ by the mean value theorem.
+Equations \eqref{eq:log} and \eqref{eq:coords} give $2/\pi$.
+
+For the square, differentiate $Z=W^2$ three times and apply
+\eqref{eq:ode} to obtain
+\[
+ \dddot Z=6\dot W\ddot W+2W\dddot W
+         =\frac34z\dot Z+\frac38\dot z Z.
+\]
+On $h>0$ we have $t=(1-\sqrt{1-z})/2$. Its power series in $z$
+has nonnegative coefficients and sums to less than $1/2$ for
+$0<z<1$. Substitution in \eqref{eq:W} and squaring therefore give an
+absolutely convergent power series $Z=\sum_{n\ge0}c_nz^n$ throughout
+this interval. Since $\dot z=-2z(1-2t)$ and
+$\dd(1-2t)/\dd h=z$, we have
+\[
+ \frac{\dd^2 z^n}{\dd h^2}
+ =4n^2(1-z)z^n-2nz^{n+1}
+ =4n^2z^n-2n(2n+1)z^{n+1}.
+\]
+Divide the third-order equation by $\dot z\ne0$ and compare
+coefficients of $z^{n-1}$ in
+$\dd\ddot Z/\dd z=(3/4)z\,\dd Z/\dd z+(3/8)Z$. This gives
+\begin{align*}
+ 4n^3 c_n
+ &=\left(2n(n-1)(2n-1)+\tfrac34(n-1)+\tfrac38\right)c_{n-1}\\
+ &=4(n-\tfrac14)(n-\tfrac12)(n-\tfrac34)c_{n-1}.
+\end{align*}
+As $c_0=1$, it follows that
+\[
+ c_n=\frac{(1/4)_n(1/2)_n(3/4)_n}{(n!)^3}
+     =\frac{(4n)!}{256^n(n!)^4},
+\]
+where the last equality groups the factors of $(4n)!$ by their
+residue classes modulo $4$. This proves the required case of
+Clausen's square identity.
+\end{proof}
+
+To produce the factor $n$ in Ramanujan's series, differentiate
+\eqref{eq:square}. For $h>0$, $\dot z=-2z\sqrt{1-z}$, so the
+product rule gives
+\[
+ \frac2\pi=Z\dot r=\der(rZ)-r\dot Z.
+\]
+Writing the first term as $Z$ times its quotient by $Z$ and expanding
+both terms, we obtain
+\begin{equation}\label{eq:master}
+ \frac1\pi=\sum_{n\ge0}\frac{(4n)!}{(n!)^4}
+ \left(\frac z{256}\right)^n
+ \left[\frac1{2Z}\der(rZ)+r\sqrt{1-z}\,n\right].
+\end{equation}
+
+\section{A symmetric limit at the singular modulus}\label{sec:center}
+
+The choice of period ratio can be read off from the form of the
+desired summand. Matching the geometric factor and the coefficient
+of $n$ in \eqref{eq:master} with those in \eqref{eq:ram} would require
+\[
+ z=\frac{256}{396^4}=\frac1{9801^2},\qquad
+ r=\frac{2\sqrt2\cdot26390}{\sqrt{9801^2-1}}=\sqrt{58}.
+\]
+We therefore evaluate \eqref{eq:master} at $r=\sqrt{58}$.
+
+By \eqref{eq:wr} the function $r$ increases strictly with $h$ and
+decreases strictly with $k$. Its endpoint limits are $\infty$ and $0$
+by \eqref{eq:log} and $r(k')=1/r(k)$. Let $\kk$ denote the unique
+modulus with $r(\kk)=\sqrt{58}$, and note that $h(\kk)>0$,
+since $r=\sqrt2$ at $h=0$.
+
+\subsection{A difference quotient at two moving points}
+To evaluate the derivative in \eqref{eq:master}, let $\ell$ and $Tk$
+approach $\kk$ from opposite sides. We keep the product of their
+period ratios fixed. By $r(Tk)=2/r(k)$, this amounts to
+\begin{equation}\label{eq:degree}
+ r(\ell)r(Tk)=58
+ \quad\Longleftrightarrow\quad r(\ell)=29r(k),\qquad 0<\ell<k<1.
+\end{equation}
+The two points meet when $\ell=Tk$, hence when $r(\ell)^2=58$.
+We call $(k,\ell)=(T\kk,\kk)$ the center.
+
+The advantage of fixing the product is that the two logarithmic
+differentials are opposite. By \eqref{eq:wr},
+\begin{align*}
+ \dd h(\ell)&=\tfrac\pi2(rZ)(\ell)\,\dd\log r(\ell),\\
+ \dd h(Tk)&=-\tfrac\pi2(rZ)(Tk)\,\dd\log r(\ell).
+\end{align*}
+Dividing the sum by the difference gives
+\[
+ \frac{\dd[h(\ell)+h(Tk)]}{\dd[h(\ell)-h(Tk)]}
+ =\frac{(rZ)(\ell)-(rZ)(Tk)}{(rZ)(\ell)+(rZ)(Tk)}.
+\]
+The numerator on the right becomes the desired difference quotient
+once we divide it by $h(\ell)-h(Tk)$. A squared denominator produces
+this factor upon differentiation. Applying l'H\^opital's rule along
+\eqref{eq:degree} as $\ell\to\kk$, we find
+\begin{align*}
+ \lim\frac{2[h(\ell)+h(Tk)-2h(\kk)]}{[h(\ell)-h(Tk)]^2}
+ &=\lim\frac{(rZ)(\ell)-(rZ)(Tk)}{h(\ell)-h(Tk)}
+       \frac1{(rZ)(\ell)+(rZ)(Tk)}\\
+ &=\left.\frac1{2rZ}\der(rZ)\right|_{k=\kk}.
+\end{align*}
+Indeed, $\dd k/\dd\ell>0$ by \eqref{eq:wr} and \eqref{eq:degree},
+so $h(\ell)$ has negative derivative and $h(Tk)$ has positive
+derivative with respect to $\ell$. The last equality follows from
+the mean value theorem. Using $h(Tk)=-h(k)$, we obtain
+\begin{equation}\label{eq:diff}
+ \left.\frac1{2Z}\der(rZ)\right|_{k=\kk}
+ =\sqrt{58}\lim
+ \frac{\tfrac12[h(\ell)-h(k)]-h(\kk)}
+      {(\tfrac12[h(\ell)+h(k)])^2}.
+\end{equation}
+
+\subsection{One product for both coefficients}
+Since $1/\sqrt z=\cosh h$, we apply the hyperbolic cosine to the
+average of $h(\ell)$ and $h(Tk)$. From $e^{h(k)}=k'^2/(2k)$,
+\begin{equation}\label{eq:UV}
+ \cosh\frac{h(\ell)-h(k)}2
+ =\frac{k\ell'^2+\ell k'^2}{2\sqrt{k\ell}\,k'\ell'}
+ =\frac{1-k\ell}{k'\ell'}\frac{k+\ell}{2\sqrt{k\ell}}.
+\end{equation}
+At the center this product equals $1/\sqrt z$ evaluated at $\kk$.
+Its variation near the center gives the derivative in \eqref{eq:diff}.
+Indeed, $\sinh h=\sqrt{1/z-1}$ for $h>0$, and
+\[
+ e^{[h(\ell)+h(k)]/2}=\frac{k'\ell'}{2\sqrt{k\ell}}.
+\]
+Using $(e^u-1)/u\to1$ as $u\to0$ in the denominator of
+\eqref{eq:diff} gives
+\begin{equation}\label{eq:limit}
+ \left.\frac1{2Z}\der(rZ)\right|_{k=\kk}
+ =\frac{\sqrt{58}}{\sqrt{1/z-1}}
+ \lim_{\substack{\ell\to\kk\\r(\ell)=29r(k)}}
+ \frac{\displaystyle\frac{1-k\ell}{k'\ell'}\frac{k+\ell}{2\sqrt{k\ell}}-1/\sqrt z}
+      {\displaystyle\left(\frac{k'\ell'}{2\sqrt{k\ell}}-1\right)^2}.
+\end{equation}
+Here $z$ on the right is fixed at its value at $\kk$.
+
+\section{Symmetric variables for the modular equation}\label{sec:variables}
+
+\subsection{Two involutions}
+We now allow any pair $0<\ell<k<1$, with no condition on the period
+ratios. Define
+\[
+ \Cmap(k,\ell)=(\ell',k'),\qquad
+ \Smap(k,\ell)=(T\ell,Tk).
+\]
+Both maps preserve the ordering of the moduli. Their composition
+$\Smap\Cmap$ applies the descending Landen transformation
+\begin{equation}\label{eq:descent}
+ \Dmap k=T(k')=\frac{k^2}{(1+k')^2}<k^2,\qquad
+ r(\Dmap k)=2r(k)
+\end{equation}
+to each modulus. The last equality follows from
+Lemma~\ref{lem:landen} and $r(k')=1/r(k)$.
+
+We want an equation preserved by both steps, so that we can test
+its degree as the two moduli tend to zero. The product in
+\eqref{eq:UV} suggests how to choose the variables. Under $\Smap$
+its factors exchange places, since
+\[
+ \frac{T\ell+Tk}{2\sqrt{T\ell\,Tk}}=\frac{1-k\ell}{k'\ell'}.
+\]
+At the same time $k'\ell'/(2\sqrt{k\ell})$ goes to its reciprocal.
+We can therefore multiply the two factors, after subtracting $1$
+from each, by opposite powers of this ratio.
+
+To choose the powers, observe that $\Cmap$ exchanges $k\ell$ and
+$k'\ell'$. Cubing the first difference lets us balance their powers:
+\[
+ \left(\frac{1-k\ell}{k'\ell'}-1\right)^3
+ \left(\frac{k'\ell'}{2\sqrt{k\ell}}\right)^2
+ =\frac{(1-k\ell-k'\ell')^3}{4k\ell k'\ell'}.
+\]
+Taking cube roots and treating the second factor in the same way
+with the reciprocal ratio, we define $x,y>0$ by
+\begin{equation}\label{eq:xy}
+ 2x^2=\frac{1-k\ell-k'\ell'}{\sqrt[3]{4k\ell k'\ell'}},\qquad
+ 2y^2=\frac{k+\ell-2\sqrt{k\ell}}{\sqrt[3]{2\sqrt{k\ell}\,k'^2\ell'^2}}.
+\end{equation}
+Thus $\Cmap$ fixes $x$, while $\Smap$ exchanges $x$ and $y$.
+The factors of $2$ make $y^2/x$ tend to $1$ under descent.
+We shall prove the following equivalence on the entire ordered domain.
+
+\begin{mainthm}\label{thm:B}
+For $0<\ell<k<1$ and $x,y$ defined by \eqref{eq:xy},
+\[
+ \frac{K(\ell')}{K(\ell)}=29\,\frac{K(k')}{K(k)}
+ \quad\Longleftrightarrow\quad
+ \frac1{x+1}+\frac1{y+1}=\frac{xy}{(x+y)^2}.
+\]
+\end{mainthm}
+
+\subsection{Algebraic identities}
+The cube roots in \eqref{eq:xy} cancel in the quotient $y^2/x$,
+giving
+\begin{equation}\label{eq:ratio}
+ \frac{y^2}x=\frac{k+\ell-2\sqrt{k\ell}}{\sqrt{2k'\ell'(1-k\ell-k'\ell')}}.
+\end{equation}
+To see how close this quotient is to $1$, square it and use
+\[
+ (k+\ell-2\sqrt{k\ell})(k+\ell+2\sqrt{k\ell})
+ =(k-\ell)^2=(1-k\ell-k'\ell')(1-k\ell+k'\ell').
+\]
+This gives
+\[
+ y^4\left(1+\frac{4\sqrt{k\ell}}{k+\ell-2\sqrt{k\ell}}\right)
+ =x^2\left(1+\frac{1-k\ell-k'\ell'}{2k'\ell'}\right).
+\]
+Now \eqref{eq:xy} gives the two factors of \eqref{eq:UV} in the form
+\begin{equation}\label{eq:factors}
+ \frac{1-k\ell}{k'\ell'}=1+2x^2\left(\frac{2\sqrt{k\ell}}{k'\ell'}\right)^{2/3},
+ \quad
+ \frac{k+\ell}{2\sqrt{k\ell}}=1+2y^2\left(\frac{k'\ell'}{2\sqrt{k\ell}}\right)^{2/3}.
+\end{equation}
+Substitution and rearrangement yield
+\begin{equation}\label{eq:quartic}
+ y^4-x^2=\left(\frac{2\sqrt{k\ell}}{k'\ell'}\right)^{2/3}(x^4-y^2).
+\end{equation}
+Dividing by $x^2$ and using \eqref{eq:factors} once more gives
+\begin{equation}\label{eq:small}
+ \frac{y^4}{x^2}-1=\frac{1-k\ell-k'\ell'}{2k'\ell'}
+ \left(1-\frac{y^2}{x^4}\right).
+\end{equation}
+
+\subsection{Identification of the degree}
+Starting at any ordered pair, iterate $\Smap\Cmap$. In limits along
+this sequence we suppress the iteration index.
+
+\begin{lemma}\label{lem:degree}
+The initial pair satisfies $r(\ell)=29r(k)$ if and only if
+\begin{equation}\label{eq:criterion}
+ y-\frac xy\longrightarrow2
+\end{equation}
+along the descent.
+\end{lemma}
+
+\begin{proof}
+Both moduli tend to zero by \eqref{eq:descent}. The positive
+difference $r(\ell)-r(k)$ doubles at each step, so
+\eqref{eq:log} implies $\ell/k\to0$. Thus $k'\ell'\to1$ and
+$1-k\ell-k'\ell'=(k-\ell)^2/(1-k\ell+k'\ell')\sim k^2/2$. By \eqref{eq:xy} and
+\eqref{eq:ratio},
+\begin{equation}\label{eq:leading}
+ x^6=\frac{(1-k\ell-k'\ell')^3}{32k\ell k'\ell'}\sim\frac{k^5}{256\ell},
+ \qquad \frac{y^2}x\longrightarrow1 .
+\end{equation}
+Whenever $x\to\infty$, we have $y^2/x^4\to0$, and
+\eqref{eq:small} yields
+\begin{equation}\label{eq:next}
+ 1-\frac{x}{y^2}
+ =\frac{y^4/x^2-1}{(y^2/x)(1+y^2/x)}
+ \sim\frac{k^2}{8}.
+\end{equation}
+
+If the initial degree is $29$, it remains $29$ under descent.
+Equation \eqref{eq:log} gives
+$\log(4/\ell)=29\log(4/k)+o(1)$. Hence
+\[
+ \ell\sim4(k/4)^{29},\qquad x\sim(4/k)^4,\qquad y\sim(4/k)^2 .
+\]
+Multiplying \eqref{eq:next} by $y$ proves \eqref{eq:criterion}.
+
+Conversely, by \eqref{eq:leading} the factor $1-x/y^2$ tends to zero.
+If $y(1-x/y^2)\to2$, then $y\to\infty$ and $x\to\infty$.
+Now \eqref{eq:next} gives $y\sim16/k^2$, whence
+$x\sim(4/k)^4$ and $\ell\sim4(k/4)^{29}$ by \eqref{eq:leading}.
+It follows from \eqref{eq:log} that $r(\ell)-29r(k)\to0$.
+This difference doubles at each step, so it must vanish initially.
+\end{proof}
+
+\subsection{The choice of the symmetric relation}
+The preceding estimates explain the shift by $1$ in \eqref{eq:curve}.
+In degree $29$ we have $x\sim y^2$ and $x/y=y-2+o(1)$. Thus
+\[
+ \frac{(x+y)^2}{xy}=\frac xy+2+\frac yx=y+o(1).
+\]
+For a fixed real number $c$, a symmetric expression with leading
+term $y$ is
+\[
+ \frac{(x+c)(y+c)}{x+y+2c}
+ =y+c-\frac{(y+c)^2}{x+y+2c}=y+c-1+o(1).
+\]
+Matching the constant terms forces $c=1$ in this family. Equating
+the two expressions and taking reciprocals gives \eqref{eq:curve}.
+We now prove that this candidate has degree $29$.
+
+\section{Proof of the modular equation}\label{sec:descent}
+
+\subsection{Invariance under complementation}
+The symmetry of \eqref{eq:curve} gives invariance under $\Smap$.
+For $\Cmap$ we eliminate $y$ to obtain an equation symmetric in
+$k\ell$ and $k'\ell'$.
+
+\begin{lemma}\label{lem:invariant}
+If \eqref{eq:curve} holds for $(k,\ell)$, it holds for $(\ell',k')$.
+\end{lemma}
+
+\begin{proof}
+Since $xy/(x+y)^2\le1/4$, equation \eqref{eq:curve} implies $x>3$.
+For any pair with $x>3$, \eqref{eq:quartic} implies
+\begin{equation}\label{eq:bounds}
+ x<y^2<x^4 .
+\end{equation}
+Indeed, $y^2\le x$ would make the left side of \eqref{eq:quartic}
+nonpositive and the right side positive. Once $y^2>x$, the left
+side is positive. These bounds apply also after complementation,
+since $x$ is unchanged.
+
+Clear denominators in \eqref{eq:curve} to obtain
+$(x+y)^2(x+y+2)=xy(x+1)(y+1)$. Separating even and odd powers
+of $y$ gives
+\begin{equation}\label{eq:odd}
+ \underbrace{x^2(y^2-x-2)-2(x+1)y^2}_{L}
+ =\underbrace{y[y^2+x(2x+3)]}_{R}.
+\end{equation}
+Put $E=y^2-x-2$, so that $R=y[E+2(x+1)^2]$. Expanding gives
+\begin{align*}
+ L^2-R^2
+ &=(x^4-y^2)E^2\\
+ &\quad-4y^2(x+1)\big[(x^2+x+1)E+(x+1)^3-(x+1)y^2\big]\\
+ &=(x^4-y^2)E^2-4y^2(x+1)(x^2y^2-1).
+\end{align*}
+By \eqref{eq:bounds} the equation $L^2=R^2$ is therefore equivalent to
+\[
+ \frac{E^2}{4(x+1)}
+ =\frac{y^2(x^2y^2-1)}{x^4-y^2}
+ =1+x^2\frac{y^4-x^2}{x^4-y^2}
+ =\frac{1-k\ell+k'\ell'}{2k'\ell'}.
+\]
+The right side exceeds $1$, while $E>-2$ by \eqref{eq:bounds}.
+Only the positive root is possible, so
+\begin{equation}\label{eq:root}
+ y^2-x-2=2\sqrt{x+1}\sqrt{\frac{1-k\ell+k'\ell'}{2k'\ell'}} .
+\end{equation}
+Conversely, \eqref{eq:root} implies $L^2=R^2$ and
+\[
+ L+R=x^2 E+y\big[(y-x-1)^2+x^2+x-1\big]>0.
+\]
+Hence $L=R$. This proves equivalence of \eqref{eq:curve} and
+\eqref{eq:root} whenever $x>3$.
+
+For the remaining squaring write $a=k\ell$, $b=k'\ell'$ and
+$D=1-a-b$. Substitute \eqref{eq:ratio} into \eqref{eq:root} and multiply by
+$\sqrt{2bD}$. Since $\sqrt{D(1-a+b)}=k-\ell$, we obtain
+\begin{equation}\label{eq:second}
+ x(k+\ell)-2\sqrt{x+1}(k-\ell)
+ =2x\sqrt a+(x+2)\sqrt{2bD}.
+\end{equation}
+This implies
+\[
+ 2\sqrt{x+1}(k-\ell)<x(\sqrt{k}-\sqrt{\ell})^2<x(k-\ell),
+\]
+so $x>2\sqrt{x+1}$. This stronger inequality also survives
+complementation. Under it both sides of \eqref{eq:second} are
+positive, since the left side is
+$(x-2\sqrt{x+1})(k-\ell)+2x\ell$.
+
+We may now square \eqref{eq:second} reversibly. Use
+$(k+\ell)^2=(k-\ell)^2+4a$ to cancel $4x^2a$ from both sides.
+As $x^2+4(x+1)=(x+2)^2$, the result is
+\begin{align*}
+ (x+2)^2\big[(k-\ell)^2-2bD\big]
+ &=4x\sqrt{x+1}(k^2-\ell^2)\\
+ &\quad+4x(x+2)\sqrt{2abD}.
+\end{align*}
+The bracket equals $D^2$, because $(k-\ell)^2=D(D+2b)$. Thus
+\begin{equation}\label{eq:invariant}
+ \frac{(x+2)^2}{4}D^2
+ =x\sqrt{x+1}(k^2-\ell^2)+x(x+2)\sqrt{2abD}.
+\end{equation}
+Under $\Cmap$ the quantities $D,ab,x$ are fixed, as is
+$k^2-\ell^2=\ell'^2-k'^2$. Thus \eqref{eq:invariant} holds for the
+complemented pair. The inequalities on $x$ allow us to reverse
+both squarings for that pair, proving the lemma.
+\end{proof}
+
+\subsection{Descent and existence}
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+Suppose first that \eqref{eq:curve} holds. Lemma~\ref{lem:invariant}
+and symmetry imply that the equation persists along the descent.
+Taking reciprocals in \eqref{eq:curve} gives
+\[
+ \frac xy+2+\frac yx=y+1-\frac{(y+1)^2}{x+y+2},
+ \qquad
+ y-\frac xy=1+\frac yx+\frac{(y+1)^2}{x+y+2}.
+\]
+The last expression exceeds $1$. Since $x/y^2\to1$ by
+\eqref{eq:leading}, we must have $y\to\infty$. Then $y/x\to0$ and
+$(y+1)^2/(x+y+2)\to1$. Thus $y-x/y\to2$, and
+Lemma~\ref{lem:degree} gives $r(\ell)=29r(k)$.
+
+For the converse fix $k$ and vary $\ell$ in $(0,k)$. The function
+\[
+ f(\ell)=\frac1{x+1}+\frac1{y+1}-\frac{xy}{(x+y)^2}
+\]
+is continuous. As $\ell\to k$, both $x$ and $y$ tend to zero by
+\eqref{eq:xy}. The first two terms then sum to a quantity tending to
+$2$, and the term subtracted is at most $1/4$. Hence $f>0$ near $k$.
+As $\ell\to0$, both $x$ and $y$ tend to infinity. Equation
+\eqref{eq:ratio} gives
+\[
+ \frac{y^2}x\longrightarrow\frac{k}{\sqrt{2k'(1-k')}}
+ =\sqrt{\frac{1+k'}{2k'}}>1,\qquad \frac yx\longrightarrow0 .
+\]
+Consequently
+\[
+ yf(\ell)=\frac{y}{x+1}+\frac{y}{y+1}
+          -\frac{y^2/x}{(1+y/x)^2}
+ \longrightarrow 1-\sqrt{\frac{1+k'}{2k'}}<0 .
+\]
+The intermediate value theorem supplies a zero of $f$. Every zero
+satisfies $r(\ell)=29r(k)$ by the first part, and strict monotonicity
+of $r$ makes that solution unique. Hence the prescribed modulus of
+degree $29$ is a zero, as required.
+\end{proof}
+
+\section{Evaluation at the center}\label{sec:eval}
+
+\subsection{The argument and the linear coefficient}
+At $(T\kk,\kk)$ the involution $\Smap$ fixes the pair and exchanges
+$x$ and $y$. Theorem~\ref{thm:B} therefore gives
+\[
+ \frac2{x+1}=\frac14,\qquad x=y=7.
+\]
+At the center $h(\ell)+h(k)=0$, so $k'\ell'=2\sqrt{k\ell}$.
+By \eqref{eq:factors},
+\[
+ \frac{1-k\ell}{k'\ell'}=1+2x^2=99,\qquad
+ \frac{k+\ell}{2\sqrt{k\ell}}=1+2y^2=99.
+\]
+Multiplying and using \eqref{eq:UV}, we find at $k_{58}$
+\begin{equation}\label{eq:argument}
+ \frac1{\sqrt z}=99^2=9801,\qquad \frac{256}{z}=4^4\cdot99^4=396^4 .
+\end{equation}
+Since $9800=2\cdot70^2$ and $9802=2\cdot13^2\cdot29$, we have
+$\sqrt{9801^2-1}=1820\sqrt{29}$. Thus
+\begin{equation}\label{eq:linear}
+ r\sqrt{1-z}=\frac{\sqrt{58}\cdot1820\sqrt{29}}{9801}
+     =\frac{2\sqrt2}{9801}\cdot26390 .
+\end{equation}
+
+\subsection{Two local quotients}
+Along \eqref{eq:degree}, $x,y\to7$ as $\ell\to\kk$. We measure
+both differences in \eqref{eq:limit} in terms of $x-y$. This
+difference vanishes only at the center. Indeed, $x=y$ gives $x=y=7$,
+so \eqref{eq:quartic} gives $k'\ell'=2\sqrt{k\ell}$ and hence
+$h(\ell)=h(Tk)$.
+
+First clear denominators in \eqref{eq:curve}, write
+$(x+y)^2=4xy+(x-y)^2$, and subtract the equality at $(7,7)$. Then
+\[
+ xy-49=3(x+y-14)+\frac{x+y+2}{xy}(x-y)^2.
+\]
+To eliminate $x+y-14$, multiply by $x+y+14$ and use
+\[
+ (x+y-14)(x+y+14)=4(xy-49)+(x-y)^2.
+\]
+Moving $12(xy-49)$ to the left and dividing by $x+y+2$ yields
+\begin{equation}\label{eq:local}
+ \frac{xy-49}{(x-y)^2}=\frac3{x+y+2}+\frac{x+y+14}{xy}
+ \longrightarrow\frac3{16}+\frac47=\frac{85}{112}.
+\end{equation}
+
+Next solve \eqref{eq:quartic} for the two-thirds power of the ratio
+in the denominator of \eqref{eq:limit}. Subtracting $1$ introduces
+the factor $x-y$. We use $(x-y)/112$ to keep the remaining arithmetic
+integral:
+\begin{equation}\label{eq:66}
+ \frac{\left(\frac{k'\ell'}{2\sqrt{k\ell}}\right)^{2/3}-1}{(x-y)/112}
+ =\frac{112(x+y)(x^2+y^2+1)}{y^4-x^2}
+ \longrightarrow\frac{112\cdot14\cdot99}{49\cdot48}=66.
+\end{equation}
+Taking the three-halves power gives
+\begin{equation}\label{eq:99}
+ \frac{k'\ell'/(2\sqrt{k\ell})-1}{(x-y)/112}
+ \longrightarrow\tfrac32\cdot66=99.
+\end{equation}
+
+\subsection{The constant coefficient}
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+The same $66$ also enters the numerator of \eqref{eq:limit}.
+The opposite powers in \eqref{eq:factors} cancel in the product
+of the two nonconstant terms. Adding and subtracting $4xy$ then
+completes the square:
+\begin{align*}
+ \frac{1-k\ell}{k'\ell'}\frac{k+\ell}{2\sqrt{k\ell}}-99^2
+ &=(1+2xy)^2-99^2\\
+ &\quad+2\left(\frac{2\sqrt{k\ell}}{k'\ell'}\right)^{2/3}
+ \left[x-y\left(\frac{k'\ell'}{2\sqrt{k\ell}}\right)^{2/3}\right]^2 .
+\end{align*}
+The first line factors as $2(xy-49)(1+2xy+99)$, so \eqref{eq:local} gives
+\[
+ \frac{(1+2xy)^2-99^2}{[(x-y)/112]^2}
+ \longrightarrow 4\cdot99\cdot85\cdot112 .
+\]
+For the second line, subtract and add $y$ inside the brackets.
+By \eqref{eq:66},
+\[
+ \frac{x-y\left(\frac{k'\ell'}{2\sqrt{k\ell}}\right)^{2/3}}{(x-y)/112}
+ =112-y\frac{\left(\frac{k'\ell'}{2\sqrt{k\ell}}\right)^{2/3}-1}{(x-y)/112}
+ \longrightarrow112-7\cdot66=-350.
+\]
+Divide both parts of the quotient in \eqref{eq:limit} by
+$[(x-y)/112]^2$. Using \eqref{eq:99} for the denominator and
+$\sqrt{58}/\sqrt{9801^2-1}=\sqrt2/1820$, we obtain
+\begin{align*}
+ \left.\frac1{2Z}\der(rZ)\right|_{k=\kk}
+ &=\frac{2\sqrt2}{9801}\,
+   \frac{4\cdot99\cdot85\cdot112+2\cdot350^2}{3640}\\
+ &=\frac{2\sqrt2}{9801}\,\frac{8\cdot99\cdot17+7\cdot125}{13}\\
+ &=\frac{2\sqrt2}{9801}\,\frac{13464+875}{13}
+  =\frac{2\sqrt2}{9801}\cdot1103 .
+\end{align*}
+The second equality follows by dividing the numerator and denominator
+by $280$. Inserting this constant, \eqref{eq:argument}, and \eqref{eq:linear} in
+\eqref{eq:master} yields
+\[
+ \frac1\pi=\frac{2\sqrt2}{9801}
+ \sum_{n=0}^\infty \frac{(4n)!}{(n!)^4}
+ \frac{1103+26390n}{396^{4n}} .
+ \qedhere
+\]
+\end{proof}
+
+\begin{thebibliography}{9}
+
+\bibitem{R}
+S.~Ramanujan,
+\href{https://ramanujan.sirinudi.org/Volumes/published/ram06.html}{\emph{Modular
+equations and approximations to $\pi$}},
+Quart. J. Math. \textbf{45} (1914), 350--372.
+
+\bibitem{CCL}
+H.~H. Chan, S.~H. Chan, and Z.~Liu,
+\href{https://doi.org/10.1016/j.aim.2003.07.012}{\emph{Domb's numbers
+and Ramanujan--Sato type series for $1/\pi$}},
+Adv. Math. \textbf{186} (2004), no.~2, 396--410.
+
+\bibitem{Zhao}
+Y.~Zhao,
+\href{https://doi.org/10.1017/S1446788718000599}{\emph{A modular proof
+of two of Ramanujan's formulae for $1/\pi$}},
+J. Aust. Math. Soc. \textbf{109} (2020), 131--144.
+
+\bibitem{BB}
+J.~M. Borwein and P.~B. Borwein,
+\href{https://doi.org/10.1216/RMJ-1989-19-1-93}{\emph{Approximating
+$\pi$ with Ramanujan's modular equations}},
+Rocky Mountain J. Math. \textbf{19} (1989), no.~1, 93--102.
+
+\bibitem{BCZ}
+B.~C. Berndt, H.~H. Chan, and L.-C. Zhang,
+\href{https://doi.org/10.1090/S0002-9947-97-01738-8}{\emph{Ramanujan's
+class invariants, Kronecker's limit formula, and modular equations}},
+Trans. Amer. Math. Soc. \textbf{349} (1997), no.~6, 2125--2173.
+
+\end{thebibliography}
+\end{document}
