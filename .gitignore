@@ -1,0 +1,8 @@
+.lake/
+*.olean
+*.ilean
+/build/*.aux
+/build/*.log
+/build/*.out
+/build/*.pdf
+/build/*.synctex.gz
